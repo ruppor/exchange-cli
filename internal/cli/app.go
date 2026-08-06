@@ -8,12 +8,12 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/N729584/exchange-cli/internal/api"
-	"github.com/N729584/exchange-cli/internal/cache"
-	"github.com/N729584/exchange-cli/internal/convert"
-	"github.com/N729584/exchange-cli/internal/expr"
-	"github.com/N729584/exchange-cli/internal/format"
-	"github.com/N729584/exchange-cli/internal/tui"
+	"github.com/ruppor/exchange-cli/internal/api"
+	"github.com/ruppor/exchange-cli/internal/cache"
+	"github.com/ruppor/exchange-cli/internal/convert"
+	"github.com/ruppor/exchange-cli/internal/expr"
+	"github.com/ruppor/exchange-cli/internal/format"
+	"github.com/ruppor/exchange-cli/internal/tui"
 	"github.com/charmbracelet/log"
 	"github.com/urfave/cli/v3"
 )

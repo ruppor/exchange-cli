@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/N729584/exchange-cli/internal/convert"
+	"github.com/ruppor/exchange-cli/internal/convert"
 )
 
 func sample() []convert.Conversion {

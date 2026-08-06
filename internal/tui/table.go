@@ -6,7 +6,7 @@ import (
 	"strconv"
 	"time"
 
-	"github.com/N729584/exchange-cli/internal/convert"
+	"github.com/ruppor/exchange-cli/internal/convert"
 	"github.com/charmbracelet/bubbles/table"
 	tea "github.com/charmbracelet/bubbletea"
 	"github.com/charmbracelet/lipgloss"

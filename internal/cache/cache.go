@@ -10,7 +10,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/N729584/exchange-cli/internal/api"
+	"github.com/ruppor/exchange-cli/internal/api"
 )
 
 // entry is the on-disk representation of a cached rates set.

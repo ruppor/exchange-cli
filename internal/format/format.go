@@ -9,7 +9,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/N729584/exchange-cli/internal/convert"
+	"github.com/ruppor/exchange-cli/internal/convert"
 )
 
 // Format identifies a supported output format.

@@ -1,4 +1,4 @@
-module github.com/N729584/exchange-cli
+module github.com/ruppor/exchange-cli
 
 go 1.26.5
 

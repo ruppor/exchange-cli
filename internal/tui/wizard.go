@@ -6,8 +6,8 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/N729584/exchange-cli/internal/api"
-	"github.com/N729584/exchange-cli/internal/expr"
+	"github.com/ruppor/exchange-cli/internal/api"
+	"github.com/ruppor/exchange-cli/internal/expr"
 	"github.com/charmbracelet/bubbles/textinput"
 	tea "github.com/charmbracelet/bubbletea"
 	"github.com/charmbracelet/lipgloss"

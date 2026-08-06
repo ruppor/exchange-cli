@@ -4,7 +4,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/N729584/exchange-cli/internal/api"
+	"github.com/ruppor/exchange-cli/internal/api"
 )
 
 func fixedClock(day string) func() time.Time {

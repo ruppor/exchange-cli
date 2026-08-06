@@ -8,8 +8,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/N729584/exchange-cli/internal/api"
-	"github.com/N729584/exchange-cli/internal/cache"
+	"github.com/ruppor/exchange-cli/internal/api"
+	"github.com/ruppor/exchange-cli/internal/cache"
 	"github.com/charmbracelet/log"
 )
 

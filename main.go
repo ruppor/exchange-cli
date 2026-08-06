@@ -6,7 +6,7 @@ import (
 	"context"
 	"os"
 
-	appcli "github.com/N729584/exchange-cli/internal/cli"
+	appcli "github.com/ruppor/exchange-cli/internal/cli"
 	"github.com/charmbracelet/log"
 )
 
