@@ -7,10 +7,13 @@ day and cached locally.
 ## Features
 
 - Convert an amount between any supported currencies.
+- Interactive **wizard** when run without a subcommand.
 - Multiple output formats: interactive **table** (Bubble Tea), **markdown**, **csv**, **json**, **plain**.
+- Arithmetic **expressions** for amounts, including calculator-style percentages (e.g. `(300 + 400) - 4%`).
 - Save results to a file with `--output`.
 - Daily on-disk cache with a `--refresh` override.
 - Structured logging via Charm `log`.
+- Shell completion support.
 
 ## Install
 
@@ -18,14 +21,29 @@ day and cached locally.
 go build -o bin/exchange-cli .
 ```
 
+Or with Make:
+
+```sh
+make build
+```
+
 ## Usage
 
 ```sh
-# Interactive table (default): 100 EUR into USD, GBP and JPY
+# Interactive wizard (default when no subcommand is given)
+exchange-cli
+
+# Interactive table: 100 EUR into USD, GBP and JPY
 exchange-cli convert 100 --to USD,GBP,JPY
+
+# Positional amount and target currencies
+exchange-cli convert 100 USD GBP JPY
 
 # Different base currency
 exchange-cli convert 50 --from USD --to EUR,GBP
+
+# Amount expressions with percentages
+exchange-cli convert "(300 + 400) - 4%" --from EUR --to USD --format plain
 
 # Markdown to stdout
 exchange-cli convert 100 --to USD --format markdown
@@ -39,9 +57,17 @@ exchange-cli convert 100 --to USD --refresh
 # List supported currencies
 exchange-cli currencies
 
-# Verbose (debug) logging
-exchange-cli -v convert 100 --to USD --format plain
+# Debug logging
+exchange-cli -d convert 100 --to USD --format plain
 ```
+
+### Commands
+
+| Command | Alias | Description |
+| --- | --- | --- |
+| *(none)* | | Launch the interactive conversion wizard |
+| `convert` | `c` | Convert an amount between currencies |
+| `currencies` | `ls` | List supported currency codes and names |
 
 ### Flags (`convert`)
 
@@ -52,17 +78,44 @@ exchange-cli -v convert 100 --to USD --format plain
 | `--to` | `-t` | — | Target currency codes (comma-separated or repeated) |
 | `--format` | | `table` | `table`, `markdown`, `csv`, `json`, `plain` |
 | `--output` | `-o` | stdout | Write output to a file (not valid with `table`) |
-| `--refresh` | | `false` | Bypass the daily cache |
+| `--refresh` | `-r` | `false` | Bypass the daily cache |
+
+### Global flags
+
+| Flag | Alias | Description |
+| --- | --- | --- |
+| `--debug` | `-d` | Enable debug logging |
+
+### Amount expressions
+
+The amount can be a number or a small arithmetic expression:
+
+- Operators: `+`, `-`, `*`, `/`, parentheses, unary minus
+- Percentages follow calculator semantics:
+  - `A + B%` → `A + A×B/100`
+  - `A - B%` → `A − A×B/100`
+  - `A * B%` → `A × (B/100)`
+  - `A / B%` → `A / (B/100)`
+
+Quote expressions that contain shell metacharacters (e.g. parentheses or `%`).
 
 ## Caching
 
-Rates are cached per base currency under the OS cache directory
-(`~/Library/Caches/exchange-cli` on macOS) and reused until the local date changes
-or `--refresh` is passed.
+Rates are cached per base currency under the OS cache directory and reused until
+the local date changes or `--refresh` is passed:
+
+| Platform | Location |
+| --- | --- |
+| macOS | `~/Library/Caches/exchange-cli` |
+| Linux | `~/.cache/exchange-cli` |
+| Windows | `%LocalAppData%\exchange-cli\Cache` |
 
 ## Development
 
 ```sh
-go test ./...
-go vet ./...
+make build   # build to bin/exchange-cli
+make test    # go test ./...
+make vet     # go vet ./...
+make fmt     # go fmt ./...
+make clean   # remove bin/
 ```
