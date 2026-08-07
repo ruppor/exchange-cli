@@ -1,8 +1,9 @@
 # exchange-cli
 
 A command-line currency converter powered by European Central Bank rates via the
-[Frankfurter API](https://frankfurter.dev/). Rates are downloaded at most once per
-day and cached locally.
+[Frankfurter API](https://frankfurter.dev/). Rates are cached on disk and
+re-downloaded only when the last fetch is more than an hour old. Alternatively a
+fresh rates download can be triggered with `--refresh`.
 
 ## Features
 
@@ -11,7 +12,7 @@ day and cached locally.
 - Multiple output formats: interactive **table** (Bubble Tea), **markdown**, **csv**, **json**, **plain**.
 - Arithmetic **expressions** for amounts, including calculator-style percentages (e.g. `(300 + 400) - 4%`).
 - Save results to a file with `--output`.
-- Daily on-disk cache with a `--refresh` override.
+- On-disk cache that refreshes when the last download is over an hour old, with a `--refresh` override.
 - Structured logging via Charm `log`.
 - Shell completion support.
 
@@ -51,7 +52,7 @@ exchange-cli convert 100 --to USD --format markdown
 # Save CSV to a file
 exchange-cli convert 250 --from GBP --to EUR,USD --format csv --output rates.csv
 
-# Force a fresh download (bypass the daily cache)
+# Force a fresh download (bypass the cache)
 exchange-cli convert 100 --to USD --refresh
 
 # List supported currencies
@@ -78,7 +79,7 @@ exchange-cli -d convert 100 --to USD --format plain
 | `--to` | `-t` | — | Target currency codes (comma-separated or repeated) |
 | `--format` | | `table` | `table`, `markdown`, `csv`, `json`, `plain` |
 | `--output` | `-o` | stdout | Write output to a file (not valid with `table`) |
-| `--refresh` | `-r` | `false` | Bypass the daily cache |
+| `--refresh` | `-r` | `false` | Bypass the cache and fetch fresh rates |
 
 ### Global flags
 
@@ -101,8 +102,9 @@ Quote expressions that contain shell metacharacters (e.g. parentheses or `%`).
 
 ## Caching
 
-Rates are cached per base currency under the OS cache directory and reused until
-the local date changes or `--refresh` is passed:
+Rates are cached per base currency under the OS cache directory. A fresh download
+is triggered when the cached timestamp is more than an hour old, or whenever
+`--refresh` is passed:
 
 | Platform | Location |
 | --- | --- |
